@@ -11,7 +11,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // This endpoint authenticates an explicit bearer token in its own handler.
   if (context.url.pathname === '/api/mobile/jobs') return next()
   // Public sitemap contains no session-specific or private data.
-  if (context.url.pathname === '/sitemap.xml') return next()
+  if (context.url.pathname === '/sitemap.xml' || context.url.pathname.replace(/\/$/, '') === '/calculators/ac-service-cost') return next()
   const supabase = createSupabaseServerClient(context.request, context.cookies)
   const { data: { user } } = await supabase.auth.getUser()
   context.locals.supabase = supabase
