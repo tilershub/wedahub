@@ -1,0 +1,71 @@
+---
+export const prerender = true
+const title = 'AC service cost in Sri Lanka | Wedahub'
+const description = 'Compare published AC servicing and installation charges in Sri Lanka and estimate costs for up to ten units.'
+const rates = [
+  {name:'Normal service',low:3000,high:5000},
+  {name:'Full service',low:10000,high:11250},
+  {name:'Installation (9,000–12,000 BTU)',low:15000,high:19500},
+]
+---
+<!doctype html>
+<html lang="en-LK">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href="https://wedahub.lk/calculators/ac-service-cost" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content="https://wedahub.lk/calculators/ac-service-cost" />
+</head>
+<body>
+<header><a href="/">Wedahub.lk</a></header>
+<main>
+<h1>AC service cost calculator in Sri Lanka</h1>
+<p>Published prices sampled on 22 December 2026 range from LKR 3,000–5,000 for normal servicing and LKR 10,000–11,250 for full servicing per unit. These are selected advertised prices, not a national average or a booking quote.</p>
+<form id="estimate">
+<label for="service">Service type</label>
+<select id="service">{rates.map(r => <option value={r.name} data-low={r.low} data-high={r.high}>{r.name}</option>)}</select>
+<label for="units">Number of units (1–10)</label>
+<input id="units" type="number" min="1" max="10" step="1" value="1" required />
+<button type="submit">Calculate</button>
+<output id="total" aria-live="polite">LKR 3,000–5,000</output>
+</form>
+<h2>Published price comparison</h2>
+<table><caption>Advertised prices per unit, LKR</caption><thead><tr><th scope="col">Provider</th><th scope="col">Normal</th><th scope="col">Full</th><th scope="col">Installation 9–12k BTU</th></tr></thead><tbody>
+<tr><th scope="row"><a href="https://click4ac.lk/ac-repair-service-price/">Click4AC</a></th><td>4,950</td><td>11,250</td><td>19,500</td></tr>
+<tr><th scope="row"><a href="https://www.solidsrilanka.com/ac-services">Solid Sri Lanka</a></th><td>5,000</td><td>10,000</td><td>15,000 (labour)</td></tr>
+<tr><th scope="row"><a href="https://aclanka.com/">AC Lanka</a></th><td>3,000</td><td>Not comparable</td><td>Not listed in sample</td></tr>
+</tbody></table>
+<p><a href="https://www.mygree.lk/ac-service">Gree Airtech</a> also advertises general service from LKR 2,500; this starting price is not a fixed normal-service quote and is excluded from the calculator range.</p>
+<h2>What is included?</h2>
+<p>Normal and full servicing differ by supplier. Ask whether indoor and outdoor cleaning, drain cleaning and chemical treatment are included. Solid lists deep cleaning separately at LKR 15,000. Installation prices may exclude piping, brackets, cables and other accessories. Repairs and refrigerant are separate unless explicitly included.</p>
+<h2>How is the estimate calculated?</h2>
+<p>The lowest and highest sampled advertised prices are multiplied by the number of units. No volume discount, travel, taxes, repairs or additional materials are assumed. Confirm unit capacity, location, access and total charges directly with your chosen provider. No provider affiliation or availability is implied.</p>
+<h2>Prepare your quotation request</h2>
+<p>Copy or write down the service type, number of units, BTU capacity, town, symptoms and requested scope. Ask for an itemized total and warranty conditions before accepting. Online matching is not offered on this calculator.</p>
+<p>Last checked: <time datetime="2026-12-22">22 December 2026</time>. Editorial publisher: Wedahub.lk.</p>
+</main>
+<footer><a href="/privacy-policy">Privacy</a> · <a href="/about">About Wedahub</a></footer>
+<script>
+const form = document.querySelector<HTMLFormElement>('#estimate')
+form?.addEventListener('submit', e => {
+ e.preventDefault()
+ const units = document.querySelector<HTMLInputElement>('#units')
+ const service = document.querySelector<HTMLSelectElement>('#service')
+ const total = document.querySelector<HTMLOutputElement>('#total')
+ if (!units || !service || !total || !form.reportValidity()) return
+ const n = units.valueAsNumber
+ if (!Number.isInteger(n) || n < 1 || n > 10) return
+ const rate = service.selectedOptions[0].dataset
+ const fmt = new Intl.NumberFormat('en-LK')
+ total.value = 'LKR ' + fmt.format(n * Number(rate.low)) + '–' + fmt.format(n * Number(rate.high))
+})
+</script>
+<style>
+:global(body){font-family:system-ui,sans-serif;color:#0b2a4a;background:#f7f9fc;margin:0;line-height:1.65} header,main,footer{max-width:760px;margin:auto;padding:20px} h1{line-height:1.2} a{color:#075a83} form{display:grid;gap:10px;padding:20px;background:white;border:1px solid #cbd5e1;border-radius:12px} input,select,button{font:inherit;padding:10px;max-width:100%;box-sizing:border-box} button{background:#0b2a4a;color:white;border:0;border-radius:6px} output{font-size:1.5rem;font-weight:bold} table{width:100%;border-collapse:collapse;font-size:.9rem;overflow-wrap:anywhere} th,td{padding:8px;text-align:left;border-bottom:1px solid #cbd5e1}
+</style>
+</body>
+</html>
