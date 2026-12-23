@@ -32,6 +32,9 @@ const rates = [
 <input id="units" type="number" min="1" max="10" step="1" value="1" required />
 <button type="submit">Calculate</button>
 <output id="total" aria-live="polite">LKR 3,000–5,000</output>
+<button id="copy-estimate" type="button">Copy quotation requirements</button>
+<textarea id="quote-text" readonly hidden aria-label="Quotation requirements"></textarea>
+<p id="copy-status" role="status"></p>
 </form>
 <h2>Published price comparison</h2>
 <table><caption>Advertised prices per unit, LKR</caption><thead><tr><th scope="col">Provider</th><th scope="col">Normal</th><th scope="col">Full</th><th scope="col">Installation 9–12k BTU</th></tr></thead><tbody>
@@ -41,7 +44,7 @@ const rates = [
 </tbody></table>
 <p><a href="https://www.mygree.lk/ac-service">Gree Airtech</a> also advertises general service from LKR 2,500; this starting price is not a fixed normal-service quote and is excluded from the calculator range.</p>
 <h2>What is included?</h2>
-<p>Normal and full servicing differ by supplier. Ask whether indoor and outdoor cleaning, drain cleaning and chemical treatment are included. Solid lists deep cleaning separately at LKR 15,000. Installation prices may exclude piping, brackets, cables and other accessories. Repairs and refrigerant are separate unless explicitly included.</p>
+<p>Normal and full servicing differ by supplier. Ask whether indoor and outdoor cleaning, drain cleaning and chemical treatment are included. Solid lists deep cleaning separately at LKR 15,000. Installation compares a labour-only price with an advertised installation package; these are not equivalent scopes. The range is a budgeting reference, not a like-for-like comparison. Piping, brackets, cables and other accessories may cost extra. Repairs and refrigerant are separate unless explicitly included.</p>
 <h2>How is the estimate calculated?</h2>
 <p>The lowest and highest sampled advertised prices are multiplied by the number of units. No volume discount, travel, taxes, repairs or additional materials are assumed. Confirm unit capacity, location, access and total charges directly with your chosen provider. No provider affiliation or availability is implied.</p>
 <h2>Prepare your quotation request</h2>
@@ -51,8 +54,7 @@ const rates = [
 <footer><a href="/privacy-policy">Privacy</a> · <a href="/about">About Wedahub</a></footer>
 <script>
 const form = document.querySelector<HTMLFormElement>('#estimate')
-form?.addEventListener('submit', e => {
- e.preventDefault()
+function calculate() {
  const units = document.querySelector<HTMLInputElement>('#units')
  const service = document.querySelector<HTMLSelectElement>('#service')
  const total = document.querySelector<HTMLOutputElement>('#total')
@@ -62,6 +64,20 @@ form?.addEventListener('submit', e => {
  const rate = service.selectedOptions[0].dataset
  const fmt = new Intl.NumberFormat('en-LK')
  total.value = 'LKR ' + fmt.format(n * Number(rate.low)) + '–' + fmt.format(n * Number(rate.high))
+}
+form?.addEventListener('submit', e => { e.preventDefault(); calculate() })
+document.querySelector('#copy-estimate')?.addEventListener('click', async () => {
+ if (!form?.reportValidity()) return
+ calculate()
+ const service = document.querySelector<HTMLSelectElement>('#service')
+ const units = document.querySelector<HTMLInputElement>('#units')
+ const total = document.querySelector<HTMLOutputElement>('#total')
+ const status = document.querySelector('#copy-status')
+ const fallback = document.querySelector<HTMLTextAreaElement>('#quote-text')
+ if (!service || !units || !total || !status || !fallback) return
+ const value = `AC quotation request\nService: ${service.value}\nUnits: ${units.value}\nIndicative benchmark: ${total.value}\nPlease confirm scope, BTU, location, materials, transport and total charges.`
+ try { await navigator.clipboard.writeText(value); status.textContent = 'Copied quotation requirements.'; fallback.hidden = true }
+ catch { fallback.value = value; fallback.hidden = false; fallback.select(); status.textContent = 'Select and copy the quotation requirements manually.' }
 })
 </script>
 <style>
