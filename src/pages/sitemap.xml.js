@@ -3,7 +3,7 @@
 // eligibility can be verified. Do not submit account pages or redirects.
 export const prerender = true
 const BASE = 'https://wedahub.lk'
-const PUBLIC_PATHS = ['/', '/about', '/categories', '/contact', '/privacy-policy', '/terms']
+const PUBLIC_PATHS = ['/', '/about', '/categories', '/contact', '/privacy-policy', '/terms', '/calculators/ac-service-cost']
 export function GET() {
   const urls = PUBLIC_PATHS.map(path => '  <url><loc>' + BASE + path + '</loc></url>')
   return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.join('\n') + '\n</urlset>\n', {
