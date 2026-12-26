@@ -11,6 +11,6 @@ test('sitemap works without database or session', async () => {
   assert.match(xml, /<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/)
   assert.ok(xml.trim().endsWith('</urlset>'))
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-  assert.deepEqual(urls, ['/', '/about', '/categories', '/contact', '/privacy-policy', '/terms'].map(p => 'https://wedahub.lk'+p))
+  assert.deepEqual(urls, ['/', '/about', '/categories', '/contact', '/privacy-policy', '/terms', '/calculators/ac-service-cost'].map(p => 'https://wedahub.lk'+p))
   assert.doesNotMatch(xml, /<lastmod>/)
 })
